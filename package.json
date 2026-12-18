@@ -19,7 +19,8 @@
     "test": "npm run docker:up && dotenv -e .env.test -- npx prisma migrate deploy && npx vitest run",
     "test:coverage": "npm run test --coverage",
     "test:watch": "npm run docker:up && dotenv -e .env.test -- npx prisma migrate deploy && npx vitest",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "predev": "kill-port 8081"
   },
   "keywords": [],
   "author": "",
@@ -67,10 +68,19 @@
     "@vitest/coverage-c8": "^0.28.4",
     "@vitest/coverage-istanbul": "^0.28.4",
     "@vitest/ui": "^0.28.4",
+    "kill-port": "^2.0.1",
     "prisma": "^4.10.1",
     "ts-mockito": "^2.6.1",
     "ts-node-dev": "^1.1.6",
     "typescript": "^5.8.2",
     "vitest": "^0.28.4"
+  },
+  "allowScripts": {
+    "prisma@4.10.1": true,
+    "@prisma/client@4.10.1": true,
+    "@prisma/engines@4.10.1": true,
+    "bcrypt@5.1.0": true,
+    "sharp@0.30.7": true,
+    "esbuild@0.18.20": true
   }
 }
