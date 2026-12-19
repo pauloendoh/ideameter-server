@@ -1,16 +1,44 @@
-import { MailService } from "@sendgrid/mail"
+import { CreateEmailOptions, Resend } from "resend"
 import { isValidEmail } from "../../utils/email/isValidEmail"
 import { InvalidPayloadError400 } from "../../utils/errors/InvalidPayloadError400"
 import { UserTokenRepository } from "../user-token/UserTokenRepository"
 import UserRepository from "../user/UserRepository"
 
+// Without a verified domain, Resend only accepts onboarding@resend.dev as the sender
+// and only delivers to the email of the Resend account owner.
+const DEFAULT_FROM = "Ideameter <onboarding@resend.dev>"
+
 export class EmailService {
   constructor(
-    private sendgridService = new MailService(),
+    // new Resend() throws when the key is missing, so only create it when there is a key
+    private resend: Resend | null = process.env.RESEND_API_KEY
+      ? new Resend(process.env.RESEND_API_KEY)
+      : null,
     private userRepo = new UserRepository(),
     private tokenRepo = new UserTokenRepository()
-  ) {
-    this.sendgridService.setApiKey(process.env.SENDGRID_API_KEY)
+  ) {}
+
+  private sendEmail(email: Omit<CreateEmailOptions, "from">) {
+    if (!this.resend) {
+      console.log("RESEND_API_KEY not set. Email not sent.")
+      return
+    }
+
+    this.resend.emails
+      .send({
+        ...email,
+        from: process.env.RESEND_FROM_EMAIL || DEFAULT_FROM,
+      } as CreateEmailOptions)
+      .then(({ error }) => {
+        if (error) {
+          console.log(error.message)
+          return
+        }
+        console.log("Email sent!")
+      })
+      .catch((error) => {
+        console.log(error.message)
+      })
   }
 
   notifyNewUserToDevs(username: string) {
@@ -20,22 +48,11 @@ export class EmailService {
 
     const devsEmails = devsEmailsString.split(";").map((s) => s.trim())
 
-    this.sendgridService
-      .send({
-        to: devsEmails,
-        from: {
-          email: "endohpa@gmail.com",
-          name: "Ideameter",
-        },
-        subject: "New user in ideameter - " + username,
-        text: "congrats to us :)",
-      })
-      .then(() => {
-        console.log("Email sent!")
-      })
-      .catch((error) => {
-        console.log(error.message)
-      })
+    this.sendEmail({
+      to: devsEmails,
+      subject: "New user in ideameter - " + username,
+      text: "congrats to us :)",
+    })
   }
 
   async sendPasswordResetEmail(email: string) {
@@ -57,25 +74,14 @@ export class EmailService {
       "&userId=" +
       registeredUser.id
 
-    this.sendgridService
-      .send({
-        from: {
-          email: "endohpa@gmail.com",
-          name: "Ideameter",
-        },
-        to: registeredUser.email,
-        subject: "Ideameter - Password reset", // Subject line
-        text: "Enter this link to complete your password reset: ",
-        html: `Enter this link to complete your password reset: <br/>
+    this.sendEmail({
+      to: registeredUser.email,
+      subject: "Ideameter - Password reset",
+      text: "Enter this link to complete your password reset: " + url,
+      html: `Enter this link to complete your password reset: <br/>
             <a href="${url}">${url}</a>
         `,
-      })
-      .then(() => {
-        console.log("Email sent!")
-      })
-      .catch((error) => {
-        console.log(error.message)
-      })
+    })
 
     return true
   }
