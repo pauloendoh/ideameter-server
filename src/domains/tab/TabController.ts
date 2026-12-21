@@ -1,4 +1,4 @@
-import { GroupTab, User } from "@prisma/client"
+import { GroupTab, User } from "../../generated/prisma/client"
 import {
   Body,
   CurrentUser,

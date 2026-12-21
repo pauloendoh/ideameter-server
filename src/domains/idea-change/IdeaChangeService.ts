@@ -1,4 +1,4 @@
-import { Idea } from "@prisma/client"
+import { Idea } from "../../generated/prisma/client"
 import ForbiddenError403 from "../../utils/errors/ForbiddenError403"
 import IdeaRepository from "../idea/IdeaRepository"
 import RatingRepository from "../rating/RatingRepository"

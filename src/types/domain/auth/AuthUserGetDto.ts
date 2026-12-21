@@ -1,4 +1,4 @@
-import { Profile, User } from "@prisma/client";
+import { Profile, User } from "../../../generated/prisma/client";
 
 // PE 3/3
 export class AuthUserGetDto {

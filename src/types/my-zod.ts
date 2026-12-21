@@ -14,8 +14,8 @@ export type MyFullZod<T extends object> = {
   [Key in keyof T]-?: Equals<T[Key], NonUndefined<T[Key]>> extends false
     ?
         | z.ZodOptional<z.ZodType<NonNullable<T[Key]>>>
-        | z.ZodPipeline<z.ZodOptional<z.ZodType<any>>, z.ZodType<T[Key]>>
-    : z.ZodType<T[Key]> | z.ZodPipeline<z.ZodType<any>, z.ZodType<T[Key]>>
+        | z.ZodPipe<z.ZodOptional<z.ZodType<any>>, z.ZodType<T[Key]>>
+    : z.ZodType<T[Key]> | z.ZodPipe<z.ZodType<any>, z.ZodType<T[Key]>>
 }
 
 export type MyPartialZod<T extends object> = Partial<MyFullZod<T>>

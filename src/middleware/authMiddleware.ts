@@ -1,11 +1,9 @@
-import { config } from "dotenv";
 import { NextFunction, Response } from "express";
 import { verify as validateJwt } from "jsonwebtoken";
 import UserService from "../domains/user/UserService";
 import { MyAuthRequest } from "../types/domain/auth/MyAuthRequest";
 import UnauthorizedError401 from "../utils/errors/UnauthorizedError401";
 
-config();
 
 // PE 2/3
 export default function authMiddleware(

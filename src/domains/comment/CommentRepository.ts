@@ -1,4 +1,4 @@
-import { Comment } from "@prisma/client"
+import { Comment } from "../../generated/prisma/client"
 import myPrismaClient from "../../utils/myPrismaClient"
 import { userSelectFields } from "../../utils/prisma/fields/user/userSelectFields"
 

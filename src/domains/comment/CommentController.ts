@@ -1,4 +1,4 @@
-import { Comment, User } from "@prisma/client"
+import { Comment, User } from "../../generated/prisma/client"
 import {
   Body,
   CurrentUser,

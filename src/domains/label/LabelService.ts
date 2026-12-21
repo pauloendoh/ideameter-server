@@ -1,4 +1,4 @@
-import { Label } from "@prisma/client"
+import { Label } from "../../generated/prisma/client"
 import ForbiddenError403 from "../../utils/errors/ForbiddenError403"
 import NotFoundError404 from "../../utils/errors/NotFoundError404"
 import GroupRepository from "../group/GroupRepository"

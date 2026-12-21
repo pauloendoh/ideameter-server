@@ -1,4 +1,4 @@
-import { Label, User } from "@prisma/client"
+import { Label, User } from "../../generated/prisma/client"
 import {
   Body,
   CurrentUser,

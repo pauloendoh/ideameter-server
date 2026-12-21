@@ -1,4 +1,4 @@
-import { IdeaRating } from "@prisma/client"
+import { IdeaRating } from "../../generated/prisma/client"
 import { Server } from "socket.io"
 import ForbiddenError403 from "../../utils/errors/ForbiddenError403"
 import NotFoundError404 from "../../utils/errors/NotFoundError404"

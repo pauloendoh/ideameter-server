@@ -1,11 +1,9 @@
 import { createServer } from "http"
 
-import { config } from "dotenv"
 import { Server } from "socket.io"
 import { MySocketServer } from "./MySocketServer"
 import { socketEvents } from "./socketEvents"
 import { socketRooms } from "./socketRooms"
-config()
 
 export const addSocketServer = (app?: any) => {
   const httpServer = createServer(app)

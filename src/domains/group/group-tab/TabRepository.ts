@@ -1,4 +1,4 @@
-import { GroupTab } from "@prisma/client";
+import { GroupTab } from "../../../generated/prisma/client";
 import myPrismaClient from "../../../utils/myPrismaClient";
 
 export default class TabRepository {

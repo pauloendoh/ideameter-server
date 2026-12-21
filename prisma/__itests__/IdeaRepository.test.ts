@@ -4,10 +4,8 @@ import { getTestRepositories } from "./utils/getTestRepositories"
 
 describe("IdeaRepository", () => {
   describe("saveIdea", () => {
-    describe("when subideia with parentId is saved", async () => {
-      it(
-        "savedSubidea should have a parentId",
-        async () => {
+    describe("when subideia with parentId is saved", () => {
+      it("savedSubidea should have a parentId", { retry: 3 }, async () => {
           let {
             authRepo,
             groupRepo,
@@ -47,11 +45,7 @@ describe("IdeaRepository", () => {
           )
 
           expect(savedSubidea.parentId).not.toBe(null)
-        },
-        {
-          retry: 3,
-        }
-      )
+        })
     })
   })
 })

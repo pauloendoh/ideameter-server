@@ -1,4 +1,4 @@
-import { User } from "@prisma/client";
+import { User } from "../../generated/prisma/client";
 import { IdeaWithRelationsType } from "../../types/domain/idea/IdeaWithRelationsType";
 import { NotificationDto } from "../../types/domain/notification/NotificationDto";
 import myPrismaClient from "../../utils/myPrismaClient";

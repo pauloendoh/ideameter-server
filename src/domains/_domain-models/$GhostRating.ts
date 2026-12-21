@@ -1,4 +1,4 @@
-import Prisma from "@prisma/client"
+import * as Prisma from "../../generated/prisma/client"
 import { randomUUID } from "node:crypto"
 import { z } from "zod"
 import { MyUnsafeZod } from "../../types/my-zod"

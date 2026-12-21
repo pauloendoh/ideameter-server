@@ -1,4 +1,3 @@
-import {} from "endoh-utils"
 import ForbiddenError403 from "../../utils/errors/ForbiddenError403"
 import GroupRepository from "../group/GroupRepository"
 import UserRepository from "./UserRepository"

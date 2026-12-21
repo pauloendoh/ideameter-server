@@ -1,4 +1,4 @@
-import { Label } from "@prisma/client"
+import { Label } from "../../generated/prisma/client"
 import myPrismaClient from "../../utils/myPrismaClient"
 import { ImportLabelDto } from "./types/ImportLabelDto"
 

@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client"
+import { Prisma } from "../../generated/prisma/client"
 import myPrismaClient from "../../utils/myPrismaClient"
 import { UserRatedIdeasFilterGroupDto } from "./types/UserRatedIdeasFilterGroupDto"
 

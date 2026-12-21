@@ -1,4 +1,4 @@
-import { HighImpactVote, Idea, Label } from "@prisma/client"
+import { HighImpactVote, Idea, Label } from "../../../generated/prisma/client"
 import { WaitingIdeaDto } from "../../../domains/waiting-idea/types/WaitingIdeaDto"
 
 export type IdeaWithRelationsType = Idea & {

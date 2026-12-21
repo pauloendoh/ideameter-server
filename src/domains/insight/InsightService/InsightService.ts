@@ -1,4 +1,3 @@
-import { String } from "aws-sdk/clients/cloudhsm"
 import { InterestSimilarityDto } from "../../../types/domain/insights/InterestSimilarityDto"
 import ForbiddenError403 from "../../../utils/errors/ForbiddenError403"
 import GroupRepository from "../../group/GroupRepository"
@@ -30,7 +29,7 @@ export class InsightService {
     const validRatings = ratings.filter((r) => r.rating !== null)
 
     return otherMembers.map((member) => {
-      const sameIdeaIds = validRatings.reduce<String[]>(
+      const sameIdeaIds = validRatings.reduce<string[]>(
         (resultIds, currentRating) => {
           const requesterRated = !!validRatings.find(
             (r) => r.userId === requesterId && r.ideaId === currentRating.ideaId

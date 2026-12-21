@@ -1,6 +1,3 @@
-import { config } from "dotenv";
-config();
-
 const { UPLOADS_BASE_URL } = process.env;
 
 export const urls = {

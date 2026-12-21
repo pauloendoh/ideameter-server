@@ -1,6 +1,6 @@
 import "reflect-metadata"
 
-import { User } from "@prisma/client"
+import { User } from "../../generated/prisma/client"
 import { AddressInfo } from "net"
 import { Server } from "http"
 import { sign } from "jsonwebtoken"

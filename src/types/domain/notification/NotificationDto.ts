@@ -1,4 +1,4 @@
-import { Idea } from "@prisma/client";
+import { Idea } from "../../../generated/prisma/client";
 import { SimpleUserDto } from "../user/SimpleUserDto";
 
 export interface NotificationDto {

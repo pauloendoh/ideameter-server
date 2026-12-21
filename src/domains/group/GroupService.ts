@@ -1,4 +1,4 @@
-import { Group } from "@prisma/client"
+import { Group } from "../../generated/prisma/client"
 import GroupDto from "../../types/domain/group/GroupDto"
 import ForbiddenError403 from "../../utils/errors/ForbiddenError403"
 import UserRepository from "../user/UserRepository"

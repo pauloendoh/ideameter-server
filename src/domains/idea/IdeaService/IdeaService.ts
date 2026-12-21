@@ -1,4 +1,4 @@
-import { Idea } from "@prisma/client"
+import { Idea } from "../../../generated/prisma/client"
 import { ForbiddenError } from "routing-controllers"
 import { Server } from "socket.io"
 import { IdeaWithRelationsType } from "../../../types/domain/idea/IdeaWithRelationsType"

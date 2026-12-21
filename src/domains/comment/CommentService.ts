@@ -1,4 +1,4 @@
-import { Comment } from "@prisma/client"
+import { Comment } from "../../generated/prisma/client"
 import { ForbiddenError } from "routing-controllers"
 import IdeaRepository from "../idea/IdeaRepository"
 import { CommentRepository } from "./CommentRepository"

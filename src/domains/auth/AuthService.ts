@@ -1,4 +1,4 @@
-import { User } from "@prisma/client"
+import { User } from "../../generated/prisma/client"
 import { compare, genSalt, hash } from "bcrypt"
 import { sign } from "jsonwebtoken"
 import { HttpError } from "routing-controllers"

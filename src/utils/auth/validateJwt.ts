@@ -1,9 +1,7 @@
-import { User } from "@prisma/client";
-import { config } from "dotenv";
+import { User } from "../../generated/prisma/client";
 import { verify } from "jsonwebtoken";
 import { UnauthorizedError } from "routing-controllers";
 import myPrismaClient from "../myPrismaClient";
-config();
 
 export const validateJwt = (token: string) => {
   return new Promise<User>((res, rej) => {

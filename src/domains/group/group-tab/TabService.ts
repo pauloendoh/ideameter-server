@@ -1,4 +1,4 @@
-import { Group, GroupTab } from "@prisma/client"
+import { Group, GroupTab } from "../../../generated/prisma/client"
 import { ForbiddenError, NotFoundError } from "routing-controllers"
 import ForbiddenError403 from "../../../utils/errors/ForbiddenError403"
 import GroupRepository from "../GroupRepository"

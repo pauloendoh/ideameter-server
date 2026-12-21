@@ -1,4 +1,4 @@
-import { User } from "@prisma/client"
+import { User } from "../../generated/prisma/client"
 import { CurrentUser, Get, JsonController, Param } from "routing-controllers"
 import { $FindLastCommentInGroup } from "../comment/use-cases/$FindLastCommentInGroup"
 import { InsightService } from "./InsightService/InsightService"

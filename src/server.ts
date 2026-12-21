@@ -1,6 +1,7 @@
+// must be the first import: other modules read process.env when they load
+import "dotenv/config"
 import path from "path"
 
-import { config } from "dotenv"
 import express from "express"
 import "reflect-metadata"
 import {
@@ -13,7 +14,6 @@ import { addSocketServer } from "./utils/socket/addSocketServer"
 
 require("express-async-errors")
 
-config()
 
 const routingControllersOptions: RoutingControllersOptions = {
   cors: true,

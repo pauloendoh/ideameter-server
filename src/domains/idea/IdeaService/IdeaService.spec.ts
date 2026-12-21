@@ -11,7 +11,7 @@ describe("IdeaService", () => {
       const ideaRepo = instance(mockedIdeaRepo);
       const ideaService = new IdeaService(ideaRepo);
 
-      expect(() => ideaService.deleteIdea("123", "123")).rejects.toThrow();
+      await expect(ideaService.deleteIdea("123", "123")).rejects.toThrow();
     });
   });
 });

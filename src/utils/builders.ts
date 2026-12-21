@@ -1,4 +1,4 @@
-import { User } from "@prisma/client"
+import { User } from "../generated/prisma/client"
 
 export const buildUser = (p?: Partial<User>): User => ({
   id: "",
